@@ -1,6 +1,22 @@
 # claude-agent-teams
 
-Agents, team skills and Workflow scripts for Claude Code that are built around architecture rather than prompts. Each team has a named shape (fan-out, pipeline, loop-until-dry, judge panel) and a reason for that shape. Each role gets only the tools it needs. Every team whose output reaches a person ends in a read-only critic. Caps, retries and stop rules live in the script, so no agent can talk its way past them.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#install)
+![Teams: 6](https://img.shields.io/badge/teams-6-brightgreen)
+![Agents: 28](https://img.shields.io/badge/agents-28-blue)
+[![GitHub stars](https://img.shields.io/github/stars/joey114132/claude-agent-teams?style=flat)](https://github.com/joey114132/claude-agent-teams/stargazers)
+
+Six multi-agent teams for Claude Code developers, for tasks that benefit from independent proposals or review: sweeping a module for defects until two rounds in a row confirm nothing new, debugging with competing hypotheses, choosing a design by blind scoring and recording it as an ADR, writing a blameless postmortem, checking a test suite with mutants, and running a large mechanical migration. Each team is a skill, a set of agents and a Workflow script, so this is a separate plugin from Claude Code's built-in agent teams feature.
+
+Try this after installing. The matching skill loads and checks whether a team is worth its cost. It starts the Workflow only if it is and the inputs it needs are there:
+
+```
+We need to pick between polling and webhooks for partner order updates. Run a design panel and write the ADR.
+```
+
+Each team has a named shape (fan-out, pipeline, loop-until-dry, judge panel) and a reason for that shape. Each role gets only the tools it needs, and every team whose output reaches a person ends in a read-only critic. Caps, retries and stop rules are enforced by the script, not requested in a prompt, so an agent's output cannot raise them. That bounds agent count and rounds. It does not make a team's answer correct.
+
+Star this repo if you found it useful.
 
 The teams are general-purpose software work: defect sweeps, root-cause debugging, design decisions, postmortems, test quality and large mechanical migrations. Nothing in here is tied to one stack. For robots, use the sibling collection [claude-robotics-skills](https://github.com/joey114132/claude-robotics-skills).
 
@@ -100,7 +116,7 @@ Caps and limits are in code. The number of agents, rounds and retries is fixed b
 
 ## Evaluating routing
 
-`evals/route-*` holds routing cases for `claude plugin eval`. Each team has a case where its skill must fire and, for the teams that are easily confused, a case where it must not. Dated results are in [EVAL.md](EVAL.md).
+`evals/route-*` holds routing cases for `claude plugin eval`. Each team has a case where its skill must fire and, for the teams that are easily confused, a case where it must not. Dated results are in [EVAL.md](EVAL.md). On 2026-10-13 every routing case passed in 2 of 2 runs except `route-hypothesis-duel`, which passed in 1 of 2 (the first run was on Claude Code 2.1.296). These results do not measure whether a team's output beats a single agent's.
 
 ```
 claude plugin eval . --no-publish --tag routing --ablation none --runs 2 --case 'route-design-panel'
